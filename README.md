@@ -10,6 +10,7 @@
 1. **Watermark dan teks:** ubah `config.json` dalam folder video.
 2. **Suara:** letak fail ElevenLabs sebagai `suara/penuh.mp3`, atau satu fail sebaris `suara/01.mp3`, `02.mp3` dan seterusnya. Tempoh babak ikut suara secara automatik.
 3. **Bina:** `python3 enjin/bina.py video-bab`. Hasil masuk ke `video-bab/output/`.
+4. **Kelantangan muzik:** ubah `muzik.paras` (dB, contohnya `-8` lebih perlahan), kemudian `python3 enjin/bina.py video-loghat --audio`. Gambar tak perlu dirender semula.
 
 Perlu: Python (numpy, opencv-python-headless), Node, Playwright + Chromium, ffmpeg.
 

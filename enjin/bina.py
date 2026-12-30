@@ -1,4 +1,5 @@
-"""Bina video: python3 enjin/bina.py <folder projek>  (rujuk README.md)"""
+"""Bina video: python3 enjin/bina.py <folder projek>  (rujuk README.md)
+Tambah --audio untuk tukar bunyi sahaja tanpa render semula gambar."""
 import json,multiprocessing as mp,os,subprocess,sys,wave,glob
 import numpy as np, cv2
 E=os.path.dirname(os.path.abspath(__file__))
@@ -8,7 +9,8 @@ C=P('.cache');FPS=30;SR=48000;W,H=1080,1920
 os.makedirs(C,exist_ok=True);os.makedirs(P('output'),exist_ok=True)
 cfg=json.load(open(P('config.json'),encoding='utf-8'));B=cfg['babak'];N=len(B)
 root=subprocess.run(['npm','root','-g'],capture_output=True,text=True).stdout.strip()
-subprocess.run(['node',os.path.join(E,'lapisan.js'),R],check=True,env={**os.environ,'NODE_PATH':root})
+AUDIO='--audio' in sys.argv
+if not AUDIO:subprocess.run(['node',os.path.join(E,'lapisan.js'),R],check=True,env={**os.environ,'NODE_PATH':root})
 
 # ---------- suara ----------
 def load(f):
@@ -146,12 +148,20 @@ if V:
         a=int(start[i]/FPS*SR+.10*SR);v=v[:L-a];vo[a:a+len(v)]+=v
     vo*=.13/np.sqrt((vo[np.abs(vo)>.01]**2).mean())
     k=int(.12*SR);env=np.cumsum(np.concatenate([np.zeros(k),np.abs(vo),np.zeros(k)]));env=(env[2*k:]-env[:-2*k])/(2*k)
-    mix=mix/np.sqrt((mix**2).mean())*.045;mix*=(1-.45*np.clip(env/.03,0,1))[:len(mix),None];mix+=vo[:,None]
+    mix=mix/np.sqrt((mix**2).mean())*.045*10**(mz.get('paras',0)/20);mix*=(1-.45*np.clip(env/.03,0,1))[:len(mix),None];mix+=vo[:,None]
 mix=np.clip(mix/max(1,np.abs(mix).max()/.95),-1,1)
 with wave.open(P('.cache','mix.wav'),'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix*32767).astype('<i2').tobytes())
 AF='loudnorm=I=-14:TP=-1.5:LRA=11' if V else 'loudnorm=I=-18:TP=-1.5:LRA=11'
 j=subprocess.run(['ffmpeg','-hide_banner','-i',P('.cache','mix.wav'),'-af',AF+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(j[j.rindex('{'):]);AF+=f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+
+out=P('output','video-dengan-suara.mp4' if V else 'video-tanpa-suara.mp4')
+if AUDIO:
+    d=float(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',out],capture_output=True,text=True,check=True).stdout)
+    if abs(d-T/FPS)>.02:sys.exit('Tempoh berubah, perlu render penuh (tanpa --audio)')
+    tmp=out[:-4]+'.baru.mp4'
+    subprocess.run(['ffmpeg','-y','-v','error','-i',out,'-i',P('.cache','mix.wav'),'-map','0:v','-map','1:a','-c:v','copy','-af',AF,'-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',tmp],check=True)
+    os.replace(tmp,out);sys.exit(print('Siap (audio sahaja):',os.path.normpath(out)))
 
 # ---------- gambar ----------
 def pre(a):a=a.astype(np.float32);a[...,:3]*=a[...,3:]/255;return a
@@ -171,7 +181,6 @@ def debu(f,rng):  # habuk & serat filem
         if rng.random()<.6:cv2.ellipse(m,(45,45),(int(rng.integers(4,13)),int(rng.integers(3,8))),int(rng.integers(0,180)),0,360,1,-1)
         else:cv2.ellipse(m,(45,45),(int(rng.integers(14,34)),int(rng.integers(6,16))),int(rng.integers(0,180)),0,int(rng.integers(90,210)),1,3)
         m=cv2.GaussianBlur(m,(0,0),1.6)*.75;y2,x2=min(H,y+90),min(W,x+90);f[y:y2,x:x2]*=1-m[:y2-y,:x2-x,None]
-out=P('output','video-dengan-suara.mp4' if V else 'video-tanpa-suara.mp4')
 ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',P('.cache','mix.wav'),'-af',AF,
  '-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-profile:v','high','-preset','fast','-crf','20','-maxrate','14M','-bufsize','28M','-g','60','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',
  '-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',out],stdin=subprocess.PIPE)

@@ -4,7 +4,7 @@
   "tandaY": 1650,
   "cerah": 1.2,
   "dialog": true,
-  "muzik": { "gaya": "ceria", "tempo": 104, "kord": [[48,60,64,67,72],[45,57,60,64,69],[41,57,60,65,69],[43,55,59,62,67]] },
+  "muzik": { "gaya": "ceria", "paras": -8, "tempo": 104, "kord": [[48,60,64,67,72],[45,57,60,64,69],[41,57,60,65,69],[43,55,59,62,67]] },
   "babak": [
     { "latar": "buka", "gerak": "lambai", "teks": "Apa jadi kalau semua\norang Malaysia\ncakap Sarawak?", "saat": 3.4 },
     { "latar": "kira", "gerak": "kira", "teks": "Tiga... dua... satu...", "tanpaTeks": true, "saat": 2.7 },
