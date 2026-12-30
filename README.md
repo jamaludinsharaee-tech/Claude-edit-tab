@@ -4,6 +4,7 @@
 |---|---|
 | `video-puisi/` | "Segalanya milikmu, tapi kau milikku" |
 | `video-bab/` | "Jangan tutup buku terlalu awal" |
+| `video-loghat/` | Komedi "Apa jadi kalau semua orang Malaysia cakap Sarawak?" (dialog, mulut bergerak) |
 | `enjin/` | Kod bersama: lukis, gerakan, muzik, suara |
 
 1. **Watermark dan teks:** ubah `config.json` dalam folder video.
