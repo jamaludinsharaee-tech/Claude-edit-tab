@@ -1,0 +1,17 @@
+{
+  "watermark": "_JRStudio_",
+  "muzik": { "tempo": 64, "kord": [[38,57,62,65,69],[46,58,62,65,72],[41,57,60,65,67],[48,55,60,64,70]] },
+  "babak": [
+    { "teks": "Kau tak boleh langkau bab", "saat": 2.6 },
+    { "teks": "hidup tak ditulis begitu", "saat": 2.5 },
+    { "teks": "Kau kena baca setiap baris", "saat": 2.6 },
+    { "teks": "kenal setiap watak yang hadir", "saat": 2.6 },
+    { "teks": "Tak semuanya terasa indah", "saat": 2.6 },
+    { "teks": "Ada bab yang buat kau\nhancur berminggu-minggu", "saat": 3.3 },
+    { "teks": "Kau akan baca halaman\nyang kau harap dapat elak", "saat": 3.2 },
+    { "teks": "dan lalui detik yang\nkau tak mahu berakhir", "saat": 3.2 },
+    { "teks": "Tapi cerita ini\ntetap berjalan", "saat": 2.9 },
+    { "teks": "Jadi, jalani kisahmu", "saat": 2.3 },
+    { "teks": "jangan tutup buku\nterlalu awal", "saat": 3.4 }
+  ]
+}

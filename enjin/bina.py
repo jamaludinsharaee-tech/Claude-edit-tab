@@ -1,13 +1,14 @@
-"""Bina video: python3 src/build.py  (rujuk README.md)"""
+"""Bina video: python3 enjin/bina.py <folder projek>  (rujuk README.md)"""
 import json,multiprocessing as mp,os,subprocess,sys,wave,glob
 import numpy as np, cv2
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');P=lambda *a:os.path.join(R,*a)
+E=os.path.dirname(os.path.abspath(__file__))
+if len(sys.argv)<2:sys.exit(__doc__)
+R=os.path.abspath(sys.argv[1]);P=lambda *a:os.path.join(R,*a)
 C=P('.cache');FPS=30;SR=48000;W,H=1080,1920
 os.makedirs(C,exist_ok=True);os.makedirs(P('output'),exist_ok=True)
 cfg=json.load(open(P('config.json'),encoding='utf-8'));B=cfg['babak'];N=len(B)
-if N!=10: sys.exit('config.json mesti ada 10 babak')
 root=subprocess.run(['npm','root','-g'],capture_output=True,text=True).stdout.strip()
-subprocess.run(['node',P('src','render_layers.js')],check=True,env={**os.environ,'NODE_PATH':root})
+subprocess.run(['node',os.path.join(E,'lapisan.js'),R],check=True,env={**os.environ,'NODE_PATH':root})
 
 # ---------- suara ----------
 def load(f):
@@ -26,13 +27,13 @@ def split(x,n):
         if not v and s is None:s=i
         if v and s is not None:g.append((i-s,s,i));s=None
     g=sorted(sorted(g,reverse=True)[:n-1],key=lambda q:q[1])
-    if len(g)<n-1 or min(q[0] for q in g)<12: sys.exit('Tak jumpa 9 jeda jelas dalam suara. Guna fail berasingan suara/01.mp3 ... 10.mp3')
+    if len(g)<n-1 or min(q[0] for q in g)<12: sys.exit('Tak jumpa %d jeda jelas dalam suara. Guna fail berasingan suara/01.mp3 ... %02d.mp3'%(n-1,n))
     c=[0]+[(s+e)//2*480 for _,s,e in g]+[len(x)];return [trim(x[c[i]:c[i+1]]) for i in range(n)]
 def find(n):
     f=[q for q in glob.glob(P('suara',n+'.*')) if q.lower().endswith(('.mp3','.wav','.m4a'))];return f[0] if f else None
 each=[find(f'{i+1:02d}') for i in range(N)];one=find('penuh');V=None
 if all(each):V=[trim(load(f)) for f in each]
-elif any(each):sys.exit('Suara tak lengkap: perlu 01 hingga 10')
+elif any(each):sys.exit('Suara tak lengkap: perlu 01 hingga %02d'%N)
 elif one:V=split(load(one),N)
 if V:  # imbangkan bisikan dengan baris biasa (had +-6 dB), pudar pendek di hujung
     rms=[np.sqrt((v[np.repeat(active(v),480)[:len(v)].nonzero()[0]]**2).mean()) for v in V];md=np.median(rms)
@@ -46,8 +47,8 @@ F=[round(d*FPS) for d in dur];start=np.cumsum([0]+F);T=int(start[-1]);print('Tem
 # ---------- audio (muzik disintesis, tiada sampel luar) ----------
 L=int(T/FPS*SR);t=np.arange(L)/SR;rng=np.random.default_rng(7);mus=np.zeros((L,2))
 hz=lambda m:440*2**((m-69)/12)
-ch=[(45,57,60,64,71),(41,57,60,65,72),(48,55,60,64,74),(43,55,59,62,69)]  # Am9 F C G
-bar=60/72*4
+mz=cfg.get('muzik',{});ch=mz.get('kord',[[45,57,60,64,71],[41,57,60,65,72],[48,55,60,64,74],[43,55,59,62,69]])
+bar=60/mz.get('tempo',72)*4
 def add(m,at,ln,amp,kind,pan):
     a=int(at*SR);n=min(int(ln*SR),L-a)
     if n<=0:return

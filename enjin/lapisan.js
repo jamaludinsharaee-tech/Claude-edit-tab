@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
-const root=path.join(__dirname,'..'),out=path.join(root,'.cache');fs.mkdirSync(out,{recursive:true});
-const S=require('./scenes.js'),cfg=JSON.parse(fs.readFileSync(path.join(root,'config.json')));
-const font=(n,f)=>`@font-face{font-family:${n};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(root,'fonts',f)).toString('base64')})}`;
+const root=path.resolve(process.argv[2]),out=path.join(root,'.cache');fs.mkdirSync(out,{recursive:true});
+const S=require(path.join(root,'babak.js')),cfg=JSON.parse(fs.readFileSync(path.join(root,'config.json')));
+const font=(n,f)=>`@font-face{font-family:${n};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname,'fonts',f)).toString('base64')})}`;
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1188,height:2112}});
  const shot=(f)=>p.screenshot({path:path.join(out,f),omitBackground:true});

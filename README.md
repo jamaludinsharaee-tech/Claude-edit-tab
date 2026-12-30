@@ -1,0 +1,17 @@
+# Video puisi BM, gaya ilustrasi filem
+
+| Folder | Isi |
+|---|---|
+| `video-puisi/` | "Segalanya milikmu, tapi kau milikku" |
+| `video-bab/` | "Jangan tutup buku terlalu awal" |
+| `enjin/` | Kod bersama: lukis, gerakan, muzik, suara |
+
+1. **Watermark dan teks:** ubah `config.json` dalam folder video.
+2. **Suara:** letak fail ElevenLabs sebagai `suara/penuh.mp3`, atau satu fail sebaris `suara/01.mp3`, `02.mp3` dan seterusnya. Tempoh babak ikut suara secara automatik.
+3. **Bina:** `python3 enjin/bina.py video-bab`. Hasil masuk ke `video-bab/output/`.
+
+Perlu: Python (numpy, opencv-python-headless), Node, Playwright + Chromium, ffmpeg.
+
+Mahu guna gambar sendiri? Letak `gambar/01.png` dan seterusnya (menegak 9:16). Hanya babak yang ada fail akan diganti.
+
+Semua ilustrasi dan muzik dihasilkan oleh kod dalam projek ini. Tiada gambar, suara atau muzik diambil daripada video rujukan. Fon Shantell Sans dan Great Vibes berlesen SIL OFL 1.1.
