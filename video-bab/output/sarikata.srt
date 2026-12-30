@@ -1,48 +1,48 @@
 1
-00:00:00,000 --> 00:00:02,600
+00:00:00,000 --> 00:00:02,267
 Kau tak boleh langkau bab
 
 2
-00:00:02,600 --> 00:00:05,100
+00:00:02,267 --> 00:00:04,300
 hidup tak ditulis begitu
 
 3
-00:00:05,100 --> 00:00:07,700
+00:00:04,300 --> 00:00:06,700
 Kau kena baca setiap baris
 
 4
-00:00:07,700 --> 00:00:10,300
+00:00:06,700 --> 00:00:09,167
 kenal setiap watak yang hadir
 
 5
-00:00:10,300 --> 00:00:12,900
+00:00:09,167 --> 00:00:11,233
 Tak semuanya terasa indah
 
 6
-00:00:12,900 --> 00:00:16,200
+00:00:11,233 --> 00:00:15,033
 Ada bab yang buat kau
 hancur berminggu-minggu
 
 7
-00:00:16,200 --> 00:00:19,400
+00:00:15,033 --> 00:00:19,333
 Kau akan baca halaman
 yang kau harap dapat elak
 
 8
-00:00:19,400 --> 00:00:22,600
+00:00:19,333 --> 00:00:23,433
 dan lalui detik yang
 kau tak mahu berakhir
 
 9
-00:00:22,600 --> 00:00:25,500
+00:00:23,433 --> 00:00:26,233
 Tapi cerita ini
 tetap berjalan
 
 10
-00:00:25,500 --> 00:00:27,800
+00:00:26,233 --> 00:00:29,200
 Jadi, jalani kisahmu
 
 11
-00:00:27,800 --> 00:00:31,200
+00:00:29,200 --> 00:00:33,467
 jangan tutup buku
 terlalu awal
