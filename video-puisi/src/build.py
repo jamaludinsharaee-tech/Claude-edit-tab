@@ -16,7 +16,9 @@ def load(f):
 def active(x,win=480):
     n=len(x)//win;e=np.sqrt((x[:n*win].reshape(n,win)**2).mean(1)+1e-12);return e>max(e.max()*.03,1e-4)
 def trim(x):
-    a=np.flatnonzero(active(x));return x[max(0,a[0]*480-1440):(a[-1]+1)*480+3840]
+    """Buang senyap dan nafas halus: mula 0.12 s sebelum perkataan pertama, tamat 0.2 s selepas yang terakhir."""
+    n=len(x)//480;e=np.sqrt(np.convolve((x[:n*480].reshape(n,480)**2).mean(1),np.ones(5)/5,'same'));m=e.max()
+    s=np.flatnonzero(e>m*.12)[0];z=np.flatnonzero(e>m*.04)[-1];return x[max(0,s*480-5760):(z+1)*480+9600]
 def split(x,n):
     """Pecah satu fail suara ikut n-1 senyap terpanjang."""
     x=trim(x);a=active(x);g=[];s=None
@@ -32,6 +34,11 @@ each=[find(f'{i+1:02d}') for i in range(N)];one=find('penuh');V=None
 if all(each):V=[trim(load(f)) for f in each]
 elif any(each):sys.exit('Suara tak lengkap: perlu 01 hingga 10')
 elif one:V=split(load(one),N)
+if V:  # imbangkan bisikan dengan baris biasa (had +-6 dB), pudar pendek di hujung
+    rms=[np.sqrt((v[np.repeat(active(v),480)[:len(v)].nonzero()[0]]**2).mean()) for v in V];md=np.median(rms)
+    g=[float(np.clip((md/q)**.7,.5,2)) for q in rms];print('gain dB',[round(float(20*np.log10(q)),1) for q in g])
+    V=[v*q for v,q in zip(V,g)]
+    for v in V:v[-2400:]*=np.linspace(1,0,2400);v[:240]*=np.linspace(0,1,240)
 if V:dur=[max(1.3,len(v)/SR+(.30 if i<N-1 else 1.3)) for i,v in enumerate(V)]
 else:dur=[b['saat'] for b in B]
 F=[round(d*FPS) for d in dur];start=np.cumsum([0]+F);T=int(start[-1]);print('Tempoh',round(T/FPS,2),'s | suara:',bool(V))
