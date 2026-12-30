@@ -1,0 +1,41 @@
+1
+00:00:00,000 --> 00:00:02,600
+Alangkah indahnya
+kata-kata ini
+
+2
+00:00:02,600 --> 00:00:05,200
+Seorang penyair Parsi
+pernah menulis
+
+3
+00:00:05,200 --> 00:00:07,000
+Hidup itu milikmu
+
+4
+00:00:07,000 --> 00:00:08,800
+mati itu milikku
+
+5
+00:00:08,800 --> 00:00:10,600
+Damai itu milikmu
+
+6
+00:00:10,600 --> 00:00:12,400
+resah itu milikku
+
+7
+00:00:12,400 --> 00:00:14,300
+Bahagia itu milikmu
+
+8
+00:00:14,300 --> 00:00:16,100
+duka itu milikku
+
+9
+00:00:16,100 --> 00:00:18,200
+Segalanya milikmu
+
+10
+00:00:18,200 --> 00:00:21,000
+tapi kau milikku
