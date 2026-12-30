@@ -1,75 +1,75 @@
 1
-00:00:00,000 --> 00:00:03,400
+00:00:00,000 --> 00:00:03,233
 Apa jadi kalau semua
 orang Malaysia
 cakap Sarawak?
 
 2
-00:00:03,400 --> 00:00:06,100
+00:00:03,233 --> 00:00:06,333
 Tiga... dua... satu...
 
 3
-00:00:06,100 --> 00:00:08,500
+00:00:06,333 --> 00:00:08,500
 Satu Malaysia
 cakap Sarawak!
 
 4
-00:00:08,500 --> 00:00:12,200
+00:00:08,500 --> 00:00:12,667
 Ibu: Bangun, udah siang tok!
 Sik maok pergi sekolah
 ka kitak?
 
 5
-00:00:12,200 --> 00:00:15,100
+00:00:12,667 --> 00:00:15,800
 Budak: Auk, mak...
 lima minit agik jak.
 
 6
-00:00:15,100 --> 00:00:17,600
+00:00:15,800 --> 00:00:17,733
 Cikgu: Sapa sik polah
 kerja rumah?
 
 7
-00:00:17,600 --> 00:00:21,400
+00:00:17,733 --> 00:00:21,800
 Budak: Kamek udah polah, cikgu.
 Tapi dalam mimpi jak.
 
 8
-00:00:21,400 --> 00:00:23,700
+00:00:21,800 --> 00:00:23,900
 Pelancong: Bang, air kosong satu.
 
 9
-00:00:23,700 --> 00:00:26,700
+00:00:23,900 --> 00:00:27,033
 Peniaga: Kosong?
 Gelas jak, sikda air?
 
 10
-00:00:26,700 --> 00:00:29,300
+00:00:27,033 --> 00:00:30,300
 Pelancong: Air kosong,
 tapi ada air!
 
 11
-00:00:29,300 --> 00:00:35,100
+00:00:30,300 --> 00:00:36,633
 Pembaca berita: Selamat malam. Ari tok
 jalan sesak gilak. Mun sik
 penting, boh keluar rumah.
 
 12
-00:00:35,100 --> 00:00:37,300
+00:00:36,633 --> 00:00:39,000
 Budak: Mak, kamek lapar.
 
 13
-00:00:37,300 --> 00:00:41,300
+00:00:39,000 --> 00:00:43,000
 Ibu: Nang la kitak tok!
 Tadik mak suruh makan,
 sik maok!
 
 14
-00:00:41,300 --> 00:00:44,300
+00:00:43,000 --> 00:00:46,100
 Loghat lain-lain,
 hati tetap satu.
 
 15
-00:00:44,300 --> 00:00:48,500
+00:00:46,100 --> 00:00:50,200
 Lepas tok, loghat sine pulak?
 Tulis di komen!
