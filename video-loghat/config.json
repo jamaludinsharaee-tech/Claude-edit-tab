@@ -10,16 +10,16 @@
     { "latar": "kira", "gerak": "kira", "teks": "Tiga... dua... satu...", "tanpaTeks": true, "saat": 2.7 },
     { "latar": "mula", "gerak": "lambai", "teks": "Satu Malaysia\ncakap Sarawak!", "saat": 2.4 },
     { "latar": "bilik", "gerak": "mulut", "siapa": "Ibu", "teks": "Bangun, udah siang tok!\nSik maok pergi sekolah\nka kitak?", "saat": 3.7 },
-    { "latar": "bilik", "gerak": "mulut", "siapa": "Budak", "teks": "Auk, mak...\nlima minit agik jak.", "saat": 2.9 },
+    { "latar": "bilik", "gerak": "mulut", "siapa": "Budak", "teks": "Auk, mak...\nlimak minit jak gik.", "saat": 2.9 },
     { "latar": "kelas", "gerak": "mulut", "siapa": "Cikgu", "teks": "Sapa sik polah\nkerja rumah?", "saat": 2.5 },
-    { "latar": "kelas", "gerak": "mulut", "siapa": "Budak", "teks": "Kamek udah polah, cikgu.\nTapi dalam mimpi jak.", "saat": 3.8 },
-    { "latar": "warung", "gerak": "mulut", "siapa": "Pelancong", "teks": "Bang, air kosong satu.", "saat": 2.3 },
+    { "latar": "kelas", "gerak": "mulut", "siapa": "Budak", "teks": "Kamek udah polah, cikgu.\nTapi dalam mimpi jak lah.", "saat": 3.8 },
+    { "latar": "warung", "gerak": "mulut", "siapa": "Pelancong", "teks": "Bang, air kosong sigek.", "saat": 2.3 },
     { "latar": "warung", "gerak": "mulut", "siapa": "Peniaga", "teks": "Kosong?\nGelas jak, sikda air?", "saat": 3.0 },
     { "latar": "warung", "gerak": "mulut", "siapa": "Pelancong", "teks": "Air kosong,\ntapi ada air!", "saat": 2.6 },
     { "latar": "berita", "gerak": "mulut", "siapa": "Pembaca berita", "teks": "Selamat malam. Ari tok\njalan sesak gilak. Mun sik\npenting, boh keluar rumah.", "saat": 5.8 },
     { "latar": "dapur", "gerak": "mulut", "siapa": "Budak", "teks": "Mak, kamek lapar.", "saat": 2.2 },
     { "latar": "dapur", "gerak": "mulut", "siapa": "Ibu", "teks": "Nang la kitak tok!\nTadik mak suruh makan,\nsik maok!", "saat": 4.0 },
     { "latar": "tutup", "gerak": "lambai", "teks": "Loghat lain-lain,\nhati tetap satu.", "saat": 3.0 },
-    { "latar": "tutup", "gerak": "lambai", "teks": "Lepas tok, loghat sine pulak?\nTulis di komen!", "saat": 4.2 }
+    { "latar": "tutup", "gerak": "lambai", "teks": "Lepas tok, loghat sini gik?\nTulis jak rah komen!", "saat": 4.2 }
   ]
 }

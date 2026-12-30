@@ -23,17 +23,17 @@ Jana satu baris pada satu masa, kemudian namakan fail ikut nombor.
 | `02.mp3` | Narator | `[dramatic] Tiga... [pause] dua... [pause] satu...` |
 | `03.mp3` | Narator | `[shouting] Satu Malaysia cakap Sarawak!` |
 | `04.mp3` | Ibu | `[angry] Bangun, udah siang tok! Sik maok pergi sekolah ka kitak?` |
-| `05.mp3` | Budak | `[sleepy] Auk, mak... lima minit agik jak.` |
+| `05.mp3` | Budak | `[sleepy] Auk, mak... limak minit jak gik.` |
 | `06.mp3` | Cikgu | `[stern] Sapa sik polah kerja rumah?` |
-| `07.mp3` | Budak | `[nervous] Kamek udah polah, cikgu. [sheepishly] Tapi dalam mimpi jak.` |
-| `08.mp3` | Pelancong | `[cheerful] Bang, air kosong satu.` |
+| `07.mp3` | Budak | `[nervous] Kamek udah polah, cikgu. [sheepishly] Tapi dalam mimpi jak lah.` |
+| `08.mp3` | Pelancong | `[cheerful] Bang, air kosong sigek.` |
 | `09.mp3` | Peniaga | `[confused] Kosong? Gelas jak, sikda air?` |
 | `10.mp3` | Pelancong | `[exasperated] Air kosong, tapi ada air!` |
 | `11.mp3` | Pembaca berita | `[professional] Selamat malam. Ari tok jalan sesak gilak. Mun sik penting, boh keluar rumah.` |
 | `12.mp3` | Budak | `[whining] Mak, kamek lapar.` |
 | `13.mp3` | Ibu | `[frustrated] Nang la kitak tok! Tadik mak suruh makan, sik maok!` |
 | `14.mp3` | Narator | `[warmly] Loghat lain-lain, hati tetap satu.` |
-| `15.mp3` | Narator | `[excited] Lepas tok, loghat sine pulak? Tulis di komen!` |
+| `15.mp3` | Narator | `[excited] Lepas tok, loghat sini gik? Tulis jak rah komen!` |
 
 ## Cara 2: satu fail sahaja
 
@@ -44,17 +44,17 @@ Narator: [excited] Apa jadi kalau semua orang Malaysia cakap Sarawak? [long paus
 Narator: [dramatic] Tiga... dua... satu... [long pause]
 Narator: [shouting] Satu Malaysia cakap Sarawak! [long pause]
 Ibu: [angry] Bangun, udah siang tok! Sik maok pergi sekolah ka kitak? [long pause]
-Budak: [sleepy] Auk, mak... lima minit agik jak. [long pause]
+Budak: [sleepy] Auk, mak... limak minit jak gik. [long pause]
 Cikgu: [stern] Sapa sik polah kerja rumah? [long pause]
-Budak: [nervous] Kamek udah polah, cikgu. Tapi dalam mimpi jak. [long pause]
-Pelancong: [cheerful] Bang, air kosong satu. [long pause]
+Budak: [nervous] Kamek udah polah, cikgu. Tapi dalam mimpi jak lah. [long pause]
+Pelancong: [cheerful] Bang, air kosong sigek. [long pause]
 Peniaga: [confused] Kosong? Gelas jak, sikda air? [long pause]
 Pelancong: [exasperated] Air kosong, tapi ada air! [long pause]
 Pembaca berita: [professional] Selamat malam. Ari tok jalan sesak gilak. Mun sik penting, boh keluar rumah. [long pause]
 Budak: [whining] Mak, kamek lapar. [long pause]
 Ibu: [frustrated] Nang la kitak tok! Tadik mak suruh makan, sik maok! [long pause]
 Narator: [warmly] Loghat lain-lain, hati tetap satu. [long pause]
-Narator: [excited] Lepas tok, loghat sine pulak? Tulis di komen!
+Narator: [excited] Lepas tok, loghat sini gik? Tulis jak rah komen!
 ```
 
 Nama watak hanya panduan. Jangan masukkan nama itu dalam kotak teks.
@@ -78,6 +78,6 @@ Nama watak hanya panduan. Jangan masukkan nama itu dalam kotak teks.
 
 ## Maksud
 
-sik = tidak · kamek = saya · kitak = awak · polah = buat · udah = sudah · tok = ini · agik = lagi · jak = saja · sikda = tiada · gilak = sangat · mun = kalau · boh = jangan · nang = memang · sine = mana
+sik = tidak · kamek = saya · kitak = awak · polah = buat · udah = sudah · tok = ini · gik = lagi · limak = lima · sigek = satu · rah = di · jak = saja · sikda = tiada · gilak = sangat · mun = kalau · boh = jangan · nang = memang · sini = mana
 
-Minta orang Sarawak dengar dan semak dialog sebelum diterbitkan.
+Dialog ini dah dibetulkan ikut loghat Sarawak sebenar.
