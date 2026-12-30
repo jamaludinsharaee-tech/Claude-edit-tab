@@ -7,7 +7,7 @@
   "muzik": { "gaya": "ceria", "paras": -8, "tempo": 104, "kord": [[48,60,64,67,72],[45,57,60,64,69],[41,57,60,65,69],[43,55,59,62,67]] },
   "babak": [
     { "latar": "buka", "gerak": "lambai", "teks": "Apa jadi kalau semua\norang Malaysia\ncakap Sarawak?", "saat": 3.4 },
-    { "latar": "kira", "gerak": "kira", "teks": "Tiga... dua... satu...", "tanpaTeks": true, "saat": 2.7 },
+    { "latar": "kira", "gerak": "kira", "teks": "Tiga... dua... satu...", "tanpaTeks": true, "jedaMaks": 0.32, "saat": 2.7 },
     { "latar": "mula", "gerak": "lambai", "teks": "Satu Malaysia\ncakap Sarawak!", "saat": 2.4 },
     { "latar": "bilik", "gerak": "mulut", "siapa": "Ibu", "teks": "Bangun, udah siang tok!\nSik maok pergi sekolah\nka kitak?", "saat": 3.7 },
     { "latar": "bilik", "gerak": "mulut", "siapa": "Budak", "teks": "Auk, mak...\nlimak minit jak gik.", "saat": 2.9 },

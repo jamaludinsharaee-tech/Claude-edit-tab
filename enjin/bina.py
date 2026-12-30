@@ -54,12 +54,22 @@ def split_dialog(x,B):
     j=K+1;c=[len(x)]
     for i in range(n,0,-1):j=prev[i,j];c.append(0 if i==1 else sum(P0[j])//2*480)
     c=c[::-1];return [trim(x[c[i]:c[i+1]]) for i in range(n)]
+def rapat(x,had):
+    """Pendekkan senyap di tengah baris kepada paling lama `had` saat, dengan sambungan lembut."""
+    a=active(x);h=int(had*100);o=[];p=0;s=0
+    for i in range(1,len(a)):
+        if not a[i] and a[i-1]:s=i
+        if a[i] and not a[i-1] and s and i-s>h:
+            l,r=x[p:(s+h//2)*480].copy(),(i-(h-h//2))*480;l[-480:]*=np.linspace(1,0,480);o.append(l);p=r
+            x=x.copy();x[r:r+480]*=np.linspace(0,1,480)
+    return np.concatenate(o+[x[p:]])
 def find(n):
     f=[q for q in glob.glob(P('suara',n+'.*')) if q.lower().endswith(('.mp3','.wav','.m4a'))];return f[0] if f else None
 each=[find(f'{i+1:02d}') for i in range(N)];one=find('penuh');V=None
 if all(each):V=[trim(load(f)) for f in each]
 elif any(each):sys.exit('Suara tak lengkap: perlu 01 hingga %02d'%N)
 elif one:V=split_dialog(load(one),B) if cfg.get('dialog') else split(load(one),N)
+if V:V=[rapat(v,b['jedaMaks']) if b.get('jedaMaks') else v for v,b in zip(V,B)]
 if V:  # imbangkan bisikan dengan baris biasa (had +-6 dB), pudar pendek di hujung
     rms=[np.sqrt((v[np.repeat(active(v),480)[:len(v)].nonzero()[0]]**2).mean()) for v in V];md=np.median(rms)
     g=[float(np.clip((md/q)**.7,.5,2)) for q in rms];print('gain dB',[round(float(20*np.log10(q)),1) for q in g])
