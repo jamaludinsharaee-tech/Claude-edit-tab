@@ -3,3 +3,5 @@
 **/suara/*
 **/gambar/*
 !.gitkeep
+node_modules/
+__pycache__/

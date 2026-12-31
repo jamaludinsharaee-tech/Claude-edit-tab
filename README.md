@@ -5,7 +5,9 @@
 | `video-puisi/` | "Segalanya milikmu, tapi kau milikku" |
 | `video-bab/` | "Jangan tutup buku terlalu awal" |
 | `video-loghat/` | Komedi "Apa jadi kalau semua orang Malaysia cakap Sarawak?" (dialog, mulut bergerak) |
+| `video-bonggol/` | Komedi 3D "Sagatti kalah dengan bonggol" (kereta 3D + watak kartun 2D) |
 | `enjin/` | Kod bersama: lukis, gerakan, muzik, suara |
+| `enjin3d/` | Kod video 3D: `python3 enjin3d/bina3d.py video-bonggol` (`--audio` untuk tukar bunyi sahaja) |
 
 1. **Watermark dan teks:** ubah `config.json` dalam folder video.
 2. **Suara:** letak fail ElevenLabs sebagai `suara/penuh.mp3`, atau satu fail sebaris `suara/01.mp3`, `02.mp3` dan seterusnya. Tempoh babak ikut suara secara automatik.
