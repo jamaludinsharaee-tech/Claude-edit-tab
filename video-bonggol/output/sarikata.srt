@@ -1,55 +1,55 @@
 1
-00:00:00,000 --> 00:00:05,300
+00:00:00,000 --> 00:00:04,590
 Narator: Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Bezzaziq!
 
 2
-00:00:05,300 --> 00:00:09,200
+00:00:04,590 --> 00:00:07,515
 Narator: Kecuali... benda ni.
 
 3
-00:00:09,200 --> 00:00:12,700
+00:00:07,515 --> 00:00:11,445
 Pemandu: Pelan-pelan... pelan-pelan...
 
 4
-00:00:13,800 --> 00:00:16,100
-Pemandu: Aduh! Bumper baru cat!
+00:00:12,545 --> 00:00:15,895
+Pemandu: Aduh! Bumper baru repair!
 
 5
-00:00:18,400 --> 00:00:21,300
+00:00:18,195 --> 00:00:22,065
 Kawan: Bro, ini kereta lumba ke penyapu jalan?
 
 6
-00:00:21,300 --> 00:00:24,900
+00:00:22,065 --> 00:00:27,465
 Kawan: Boleh... boleh... sikit lagi... eh, tak boleh!
 
 7
-00:00:24,900 --> 00:00:29,100
+00:00:27,465 --> 00:00:33,295
 Narator: Makcik lepas. Budak basikal lepas. Siput pun lepas!
 
 8
-00:00:29,100 --> 00:00:31,400
+00:00:33,295 --> 00:00:36,315
 Pemandu: Cukup! Kali ni aku terbang!
 
 9
-00:00:33,500 --> 00:00:35,900
+00:00:38,415 --> 00:00:40,215
 Orang ramai: Bezzaziiiq!
 
 10
-00:00:35,900 --> 00:00:37,600
+00:00:40,215 --> 00:00:42,825
 Pemandu: Hah! Senang je!
 
 11
-00:00:37,600 --> 00:00:40,900
+00:00:42,825 --> 00:00:46,205
 Narator: Rupa-rupanya... ada seratus lagi.
 
 12
-00:00:40,900 --> 00:00:43,600
+00:00:46,205 --> 00:00:48,805
 Pemandu: Mak... saya lambat sikit.
 
 13
-00:00:47,600 --> 00:00:49,500
+00:00:52,805 --> 00:00:54,230
 Pemandu: Kancil?!
 
 14
-00:00:49,500 --> 00:00:51,900
+00:00:54,230 --> 00:00:56,660
 Kawan: Kancil memang raja jalan!
