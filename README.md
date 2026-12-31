@@ -6,6 +6,7 @@
 | `video-bab/` | "Jangan tutup buku terlalu awal" |
 | `video-loghat/` | Komedi "Apa jadi kalau semua orang Malaysia cakap Sarawak?" (dialog, mulut bergerak) |
 | `video-bonggol/` | Komedi 3D "Bezzaziq kalah dengan bonggol" (kereta 3D + watak kartun 2D) |
+| `video-pibg/` | Info 3D "PIBG paksa bayar? Ibu ayah ada hak" (sari kata menyala ikut perkataan) |
 | `enjin/` | Kod bersama: lukis, gerakan, muzik, suara |
 | `enjin3d/` | Kod video 3D: `python3 enjin3d/bina3d.py video-bonggol` (`--audio` untuk tukar bunyi sahaja) |
 

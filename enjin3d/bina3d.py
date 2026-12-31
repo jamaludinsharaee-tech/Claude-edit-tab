@@ -22,13 +22,15 @@ if V:
     V=[v*float(np.clip((md/q)**.7,.5,2)) for v,q in zip(V,rms)]
     for v in V:v[-2400:]*=np.linspace(1,0,2400);v[:240]*=np.linspace(0,1,240)
 # ---------- garis masa: tempoh syot ikut suara ----------
-SY=[];vi=0;at=0.;ln=[]
+INFO=cfg.get('gaya')=='info';SY=[];vi=0;at=0.;ln=[]
 for b in G:
     base=sum(s for _,s in b['syot']);v=None
+    if INFO:base=len(b['teks'])/12.5+.6
     if b.get('teks'):v=vi;vi+=1
     d=max(base*.75,len(V[v])/SR+.32) if V and v is not None else base
     ln.append((at,d,b,v))
-    for s,q in b['syot']:SY.append([s,at,q*d/base,b,v]);at+=q*d/base
+    tw=sum(q for _,q in b['syot'])
+    for s,q in b['syot']:SY.append([s,at,q*d/tw,b,v]);at+=q*d/tw
 T=round(at*FPS);print('Tempoh',round(T/FPS,2),'s | suara:',bool(V),'| syot',len(SY))
 def bukaan(v,q,d): # mulut 0-2 pada saat q dalam baris
     if V:
@@ -38,6 +40,17 @@ def bukaan(v,q,d): # mulut 0-2 pada saat q dalam baris
     if q<.2 or q>d-.5:return 0
     z=abs(np.sin(np.pi*q*4.3))*(.75+.25*np.sin(q*9+v));return int(z>.3)+int(z>.72)
 if V:puncak=[np.percentile([np.sqrt((x[i:i+1600]**2).mean()) for i in range(0,max(1,len(x)-1600),800)],90) for x in V]
+def kata(b,v,q,d): # indeks perkataan yang sedang disebut
+    w=b['teks'].split();g=np.cumsum([len(z)+2+(0 if V else 5*(z[-1] in '.?!')+3*(z[-1]==',')) for z in w])
+    if V:a=active(V[v]);c=np.cumsum(a);u=c[int(np.clip((q-.05)*100,0,len(c)-1))]/c[-1]
+    else:u=np.clip((q-.1)/(d-.5),0,1)
+    return min(len(w)-1,int(np.searchsorted(g/g[-1],u)))
+def potong(w): # kumpulan sari kata pendek
+    o=[[]]
+    for z in w:
+        if o[-1] and (len(' '.join(o[-1]+[z]))>23 or o[-1][-1][-1] in '.?!'):o.append([])
+        o[-1].append(z)
+    return o
 WR={'Pemandu':'#ffd23c','Kawan':'#7fe3f0','Orang ramai':'#ffd23c'}
 if V:print('Baris:',[round(len(v)/SR,2) for v in V])
 jobs=[];si=0
@@ -46,10 +59,24 @@ for f in range(T):
     while si<len(SY)-1 and t>=SY[si+1][1]:si+=1
     s,a,d,b,v=SY[si];L=next(q for q in reversed(ln) if t>=q[0]);j=dict(n=f,syot=s,t=t-a,D=d,m=0,tanda=cfg.get('watermark',''))
     if v is not None:j['m']=bukaan(v,t-L[0],L[1])
-    if b.get('teks'):j['teks']=b['teks'];j['warna']=WR.get(b['siapa'],'#fff')
-    if t<2.2:j['tajuk']=cfg['tajuk'];j['tajukA']=float(min(1,(2.2-t)/.3))
+    if INFO:
+        q=t-L[0];i=kata(b,v,q,L[1]);j['kata']=i;z=0
+        for g in potong(b['teks'].split()):
+            if i<z+len(g):j['kar']=[g,i-z];break
+            z+=len(g)
+        j['pil']=[[s,[235,365][y],[58,44][y],w,float(min(1,max(0,(q-[0,L[1]*.3][y]+(9 if L[2].get('sama') and y==0 else 0))/.35)))] for y,(s,w) in enumerate(b['pil'])]
+        if b.get('undi') and q>L[1]*b['undi']:j['undi']=float(min(1,(q-L[1]*b['undi'])/.7))
+    elif b.get('teks'):j['teks']=b['teks'];j['warna']=WR.get(b['siapa'],'#fff')
+    if t<2.2 and cfg.get('tajuk'):j['tajuk']=cfg['tajuk'];j['tajukA']=float(min(1,(2.2-t)/.3))
     if T-f<9:j['gelap']=1-(T-f)/9
     jobs.append(j)
+if INFO: # masa (dalam syot) setiap perkataan mula disebut, untuk munculkan prop tepat pada katanya
+    from itertools import groupby
+    for (at0,s),gr in groupby(jobs,key=lambda j:(round(j['n']/FPS+.5/FPS-j['t'],3),j['syot'])):
+        gr=list(gr);mu={}
+        for j in gr:mu.setdefault(j['kata'],j['t'])
+        for w in range(max(mu)):mu.setdefault(w,min(v for k,v in mu.items() if k>w))
+        for j in gr:j['mula']=mu
 # ---------- bunyi (semua disintesis) ----------
 L=int(T/FPS*SR);rg=np.random.default_rng(4);fx=np.zeros(L+SR*4);mus=np.zeros(L+SR*4)
 hz=lambda m:440*2**((m-69)/12)
@@ -104,8 +131,26 @@ for i,(s,a,d,b,v) in enumerate(SY):
 # muzik: rancak semasa aksi, petikan lucu semasa tersangkut
 AK={'depan','belakang','jet','f1','undur','pecut','lompat','meter','kancil','hilang'};SEPI={'bonggol','cemas','beratus','mak','terkejut','brek'}
 def drum(k):q=tt(.18);return dentum(58,.3,0) if k==0 else bp(rg.normal(size=len(q)),900,6000)*np.exp(-q*22)*2.5 if k==1 else (rg.normal(size=len(q))-lp(rg.normal(size=len(q)),5000))*np.exp(-q*70)*.6
+if INFO: # muzik ringan ceria (F-Bb-C) + bunyi kecil
+    e=60/104/2;ak=[(53,57,60),(58,62,65),(55,58,62),(48,52,55)];n8=int(T/FPS/e)
+    for i in range(n8):
+        c=ak[(i//8)%4];h=i*e
+        if i%8 in(0,3,6):put(mus,h,petik(c[0]-12,.6),.5)
+        if i%2 or i%8==4:[put(mus,h,petik(m+12,.35),.13) for m in c]
+        if i%8 in(0,4):put(mus,h,drum(0),.35)
+        if i%8 in(2,6):put(mus,h,drum(1),.09)
+        r=[0,None,2,1,None,2,None,1][i%8]
+        if r is not None and (i//32)%2:put(mus,h,petik(c[r]+24,.4),.2)
+    pop=lambda f=520:(lambda q:np.sin(2*np.pi*(f*q+900*q*q))*np.exp(-q*28))(tt(.14))
+    deng=lambda:(lambda q:sum(np.sin(2*np.pi*f*q)*g for f,g in((880,1),(1320,.6),(1760,.3)))*np.exp(-q*7))(tt(.6))
+    for a,d,b,v in ln:
+        put(fx,a,pop(),.18);put(fx,a+d*.3,pop(660),.14)
+        if b.get('undi'):put(fx,a+d*b['undi'],pop(),.2);put(fx,a+d*b['undi']+.3,pop(700),.2)
+        for w,s in b.get('bunyi',[]):
+            h=next((f/FPS for f in range(int(a*FPS),T) if jobs[f].get('kata',0)>=w and jobs[f]['syot'] in dict(b['syot'])),a)
+            put(fx,h,{'dentum':lambda:dentum(60,.5),'deng':deng,'desir':lambda:desir(.45,400,4000),'syiling':lambda:loceng(.5),'sorak':lambda:sorak(1.6)}[s](),{'dentum':.6,'deng':.12,'desir':.22,'syiling':.12,'sorak':.13}[s])
 for s,a,d,b,v in SY:
-    if s in SEPI:continue
+    if INFO or s in SEPI:continue
     if s in AK:
         e=60/150/2;z=0;j0=int(np.ceil(a/e))
         while (j0+z)*e<a+d-.03:
@@ -140,6 +185,7 @@ out=P('output','video-dengan-suara.mp4' if V else 'video-tanpa-suara.mp4');fr=P(
 if AUDIO:
     if not os.path.exists(jf) or json.load(open(jf))!=jobs:sys.exit('Garis masa berubah, perlu render penuh (tanpa --audio)')
     subprocess.run(['ffmpeg','-y','-v','error','-i',out,'-i',P('.cache','mix.wav'),'-map','0:v','-map','1:a','-c:v','copy','-af',AF,*AA,out+'.baru.mp4'],check=True);os.replace(out+'.baru.mp4',out);sys.exit(print('Siap (audio sahaja)'))
+if '--garis' in sys.argv:json.dump(jobs,open(jf,'w'));sys.exit('Garis masa sahaja')
 # ---------- gambar ----------
 if not os.path.isdir(os.path.join(E,'node_modules')):subprocess.run(['npm','i','--silent'],cwd=E,check=True)
 shutil.rmtree(fr,ignore_errors=True);json.dump(jobs,open(jf,'w'))

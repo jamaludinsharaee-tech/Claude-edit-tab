@@ -1,0 +1,20 @@
+{
+  "gaya": "info",
+  "watermark": "_JRStudio_",
+  "muzik": { "paras": -8 },
+  "jedaMaks": 0.45,
+  "baris": [
+    { "siapa": "Narator", "teks": "Sekolah paksa bayar PIBG, siap senaraikan nama yang belum bayar?", "pil": [["PIBG PAKSA BAYAR?", "merah"], ["SIAP SENARAI NAMA?", "gelap"]], "bunyi": [[8, "dentum"]], "syot": [["senarai", 1]] },
+    { "siapa": "Narator", "teks": "Relaks. Ibu ayah ada hak. Jom faham dalam satu minit.", "pil": [["IBU AYAH ADA HAK", "teal"], ["FAHAM DALAM 1 MINIT", "gelap"]], "syot": [["hos", 1]] },
+    { "siapa": "Narator", "teks": "Pertama, sumbangan PIBG ni sukarela. Bukan yuran wajib.", "pil": [["1. PIBG ITU SUKARELA", "kuning"], ["BUKAN YURAN WAJIB", "merah"]], "bunyi": [[4, "desir"], [5, "dentum"]], "syot": [["sukarela", 1]] },
+    { "siapa": "Narator", "teks": "Kalau betul-betul tak mampu, jangan malu. Itu bukan kesalahan.", "pil": [["1. PIBG ITU SUKARELA", "kuning"], ["JANGAN MALU", "hijau"]], "sama": 1, "syot": [["lega", 1]] },
+    { "siapa": "Narator", "teks": "Jumlahnya pula dipersetujui ahli dalam mesyuarat agung. Jadi, datanglah mesyuarat!", "pil": [["1. PIBG ITU SUKARELA", "kuning"], ["JUMLAH IKUT MESYUARAT", "gelap"]], "sama": 1, "bunyi": [[2, "sorak"]], "syot": [["mesyuarat", 1]] },
+    { "siapa": "Narator", "teks": "Kedua, duit BAP RM200 tu hak murid. KPM larang sekolah potong untuk PIBG.", "pil": [["2. BAP RM200 HAK MURID", "teal"], ["TAK BOLEH DIPOTONG", "merah"]], "bunyi": [[10, "dentum"]], "syot": [["bap", 1]] },
+    { "siapa": "Narator", "teks": "Buka kaunter kutipan lain lepas kaunter BAP pun tak boleh.", "pil": [["2. BAP RM200 HAK MURID", "teal"], ["KAUNTER KUTIPAN LAIN?", "gelap"]], "sama": 1, "bunyi": [[8, "dentum"]], "syot": [["kaunter", 1]] },
+    { "siapa": "Narator", "teks": "Kalau kena paksa juga, buat tiga benda ni.", "pil": [["3 LANGKAH IBU AYAH", "oren"], ["KALAU KENA PAKSA", "gelap"]], "syot": [["tiga", 1]] },
+    { "siapa": "Narator", "teks": "Satu, minta penjelasan bertulis. Dua, simpan bukti mesej dan notis. Tiga, rujuk PPD.", "pil": [["3 LANGKAH IBU AYAH", "oren"], ["SIMPAN VIDEO NI", "gelap"]], "sama": 1, "bunyi": [[0, "deng"], [4, "deng"], [10, "deng"]], "syot": [["langkah", 1]] },
+    { "siapa": "Narator", "teks": "Tapi ingat, bincang elok-elok dengan cikgu. Jangan gaduh depan anak.", "pil": [["BINCANG ELOK-ELOK", "teal"], ["JANGAN GADUH DEPAN ANAK", "merah"]], "syot": [["bincang", 1]] },
+    { "siapa": "Narator", "teks": "Kalau mampu, sumbanglah dengan ikhlas. Untuk sekolah anak kita juga.", "pil": [["MAMPU? SUMBANG IKHLAS", "hijau"], ["UNTUK ANAK KITA", "gelap"]], "bunyi": [[1, "syiling"], [2, "syiling"], [4, "syiling"]], "syot": [["ikhlas", 1]] },
+    { "siapa": "Narator", "teks": "Sekolah anak korang macam mana? Paksa, atau sukarela? Komen kat bawah!", "pil": [["SEKOLAH KORANG MACAM MANA?", "kuning"], ["KOMEN KAT BAWAH", "oren"]], "undi": 0.38, "syot": [["tanya", 1]] }
+  ]
+}
