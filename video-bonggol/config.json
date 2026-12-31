@@ -1,9 +1,9 @@
 {
   "watermark": "_JRStudio_",
-  "tajuk": "SAGATTI KALAH\nDENGAN BONGGOL",
+  "tajuk": "BEZZAZIQ KALAH\nDENGAN BONGGOL",
   "muzik": { "paras": -8 },
   "baris": [
-    { "siapa": "Narator", "teks": "Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Sagatti!", "syot": [["depan", 1.4], ["belakang", 1.0], ["jet", 1.4], ["f1", 1.5]] },
+    { "siapa": "Narator", "teks": "Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Bezzaziq!", "syot": [["depan", 1.4], ["belakang", 1.0], ["jet", 1.4], ["f1", 1.5]] },
     { "siapa": "Narator", "teks": "Kecuali... benda ni.", "syot": [["datang", 1.4], ["brek", 1.1], ["bonggol", 1.4]] },
     { "siapa": "Pemandu", "teks": "Pelan-pelan... pelan-pelan...", "syot": [["cemas", 1.5], ["pelan", 2.0]] },
     { "syot": [["api", 1.1]] },
@@ -14,7 +14,7 @@
     { "siapa": "Narator", "teks": "Makcik lepas. Budak basikal lepas. Siput pun lepas!", "syot": [["makcik", 1.3], ["basikal", 1.3], ["siput", 1.6]] },
     { "siapa": "Pemandu", "teks": "Cukup! Kali ni aku terbang!", "syot": [["marah", 2.3]] },
     { "syot": [["undur", 1.1], ["pecut", 1.0]] },
-    { "siapa": "Orang ramai", "teks": "Sagattiiii!", "syot": [["lompat", 2.4]] },
+    { "siapa": "Orang ramai", "teks": "Bezzaziiiq!", "syot": [["lompat", 2.4]] },
     { "siapa": "Pemandu", "teks": "Hah! Senang je!", "syot": [["gelak", 1.7]] },
     { "siapa": "Narator", "teks": "Rupa-rupanya... ada seratus lagi.", "syot": [["beratus", 3.3]] },
     { "siapa": "Pemandu", "teks": "Mak... saya lambat sikit.", "syot": [["mak", 2.7]] },

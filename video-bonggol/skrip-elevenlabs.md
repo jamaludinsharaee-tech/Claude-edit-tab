@@ -1,4 +1,4 @@
-# Skrip VO ElevenLabs: "Sagatti kalah dengan bonggol"
+# Skrip VO ElevenLabs: "Bezzaziq kalah dengan bonggol"
 
 Model: **Eleven v3** · Stability: **Natural** (atau **Creative** untuk lebih ekspresi) · Bahasa: **Malay**
 
@@ -9,7 +9,7 @@ Model: **Eleven v3** · Stability: **Natural** (atau **Creative** untuk lebih ek
 Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, sebab jeda itu yang memisahkan babak.
 
 ```text
-[excited] Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Sagatti! [long pause]
+[excited] Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Bezzaziq! [long pause]
 
 [dramatic] Kecuali... benda ni. [long pause]
 
@@ -25,7 +25,7 @@ Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, 
 
 [angry] Cukup! [shouting] Kali ni aku terbang! [long pause]
 
-[shouting] Sagattiiii! [long pause]
+[shouting] Bezzaziiiq! [long pause]
 
 [laughing] Hah! Senang je! [long pause]
 
@@ -42,7 +42,7 @@ Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, 
 
 | Fail | Watak | Baris | Babak |
 |---|---|---|---|
-| 01 | Narator | Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Sagatti! | Lebuh raya |
+| 01 | Narator | Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Bezzaziq! | Lebuh raya |
 | 02 | Narator | Kecuali... benda ni. | Bonggol muncul |
 | 03 | Pemandu | Pelan-pelan... pelan-pelan... | Cuba lepas |
 | 04 | Pemandu | Aduh! Bumper baru cat! | Api dan percikan |
@@ -50,7 +50,7 @@ Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, 
 | 06 | Kawan | Boleh... boleh... sikit lagi... eh, tak boleh! | Kawan bagi isyarat |
 | 07 | Narator | Makcik lepas. Budak basikal lepas. Siput pun lepas! | Semua lepas |
 | 08 | Pemandu | Cukup! Kali ni aku terbang! | Marah |
-| 09 | Orang ramai | Sagattiiii! | Lompat |
+| 09 | Orang ramai | Bezzaziiiq! | Lompat |
 | 10 | Pemandu | Hah! Senang je! | Gelak |
 | 11 | Narator | Rupa-rupanya... ada seratus lagi. | Bonggol tak habis-habis |
 | 12 | Pemandu | Mak... saya lambat sikit. | Telefon mak |
@@ -59,4 +59,4 @@ Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, 
 
 Mahu suara berbeza bagi setiap watak? Jana satu fail sebaris dan namakan `01.mp3` hingga `14.mp3`.
 
-Sebutan: "Sagatti" = sa-GA-ti. Kalau tersasar, tulis `Sagati` dalam ElevenLabs sahaja.
+Sebutan: "Bezzaziq" = BEZ-za-zik. Kalau tersasar, tulis `Bezazik` dalam ElevenLabs sahaja (untuk baris 9: `Bezaziiik!`).

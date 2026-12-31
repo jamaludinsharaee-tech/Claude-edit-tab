@@ -17,20 +17,36 @@ const loft=(rings,cap=true)=>{const n=rings[0].length,p=[],ix=[];rings.forEach(r
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
 const sup=(t,a,b,e)=>{const c=Math.cos(t),s=Math.sin(t);return[a*Math.sign(c)*Math.abs(c)**(2/e),b*Math.sign(s)*Math.abs(s)**(2/e)]};
 
-export const SAGATTI={nama:'JR 1',warna:0x0e6b7a,jalur:0xf0641e,pjg:[-2.12,2.15],rodaZ:[1.32,-1.3],rodaR:.335,tapak:.9,sayap:1,
- y0:[[-2.12,.36],[-1.9,.2],[1.9,.13],[2.15,.2]],y1:[[-2.12,.9],[-1.95,1.0],[-1.3,1.02],[-.4,.98],[.8,.97],[1.5,.86],[1.95,.74],[2.15,.6]],w:[[-2.12,.74],[-1.85,.84],[-1,.87],[1,.87],[1.75,.84],[2.15,.68]],
- cab:{y:[.93,1.42],zf:[1.05,.18],zr:[-1.62,-.92],w:[.8,.6]}};
-export const KANCIL={nama:'JR 2',warna:0xc8261c,pjg:[-1.62,1.66],rodaZ:[1.08,-1.06],rodaR:.265,tapak:.7,
+// Bezza putih yang diubah suai: sedan pendek, but tinggi, bodykit rendah
+export const BEZZAZIQ={nama:'JR 2',warna:0xe9ebed,logam:.04,aksen:0xf0641e,sedan:1,pjg:[-2.0,2.15],rodaZ:[1.3,-1.22],rodaR:.325,tapak:.88,sayap:1,
+ y0:[[-2.0,.36],[-1.8,.2],[1.9,.13],[2.15,.2]],y1:[[-2.0,1.0],[-1.93,1.07],[-1.5,1.09],[-.4,1.02],[.9,1.0],[1.5,.92],[1.92,.8],[2.15,.68]],w:[[-2.0,.7],[-1.86,.8],[-1,.84],[1,.84],[1.75,.81],[2.0,.74],[2.15,.62]],
+ cab:{y:[.98,1.49],zf:[1.2,.36],zr:[-1.6,-.86],w:[.77,.6]}};
+export const KANCIL={nama:'JR 1',warna:0xccd1d6,logam:.5,pjg:[-1.62,1.66],rodaZ:[1.08,-1.06],rodaR:.265,tapak:.7,
  y0:[[-1.62,.36],[-1.5,.26],[1.5,.26],[1.66,.34]],y1:[[-1.62,.86],[-1.5,.93],[-.4,.93],[.7,.92],[1.35,.82],[1.66,.7]],w:[[-1.62,.66],[-1.45,.71],[0,.73],[1.35,.71],[1.66,.62]],
  cab:{y:[.88,1.43],zf:[.86,.32],zr:[-1.56,-1.34],w:[.68,.56]}};
 export function plat(t){return new T.MeshBasicMaterial({map:kanvas(512,128,(c,w,h)=>{c.fillStyle='#0a0a0b';c.fillRect(0,0,w,h);c.strokeStyle='#777';c.lineWidth=6;c.strokeRect(5,5,w-10,h-10);c.fillStyle='#fff';c.font='800 88px Mont';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/2,h/2+6)})})}
-const badanMat=(o,cat)=>{const m=new T.MeshPhysicalMaterial({color:cat,roughness:.32,metalness:.45,clearcoat:1,clearcoatRoughness:.08,side:T.DoubleSide});
+const MUKA_BEZZA=o=>`{float ax=abs(vL.x),y=vL.y,sf=ax+max(0.,${o.pjg[1].toFixed(2)}-vL.z)*1.1,sr=ax+max(0.,vL.z-(${o.pjg[0].toFixed(2)}))*1.1;
+  if(ax>.5&&y>.27&&y<.31)diffuseColor.rgb=vec3(.87,.13,.012);
+  if(vL.z>1.3){float lo=.565+.1*(sf-.3),hi=.625+.2*(sf-.3)-.12*max(0.,sf-.85);
+   if(sf>.3&&sf<1.32&&y>lo&&y<hi){float d=(y-lo)/(hi-lo);diffuseColor.rgb=vec3(.02,.022,.026);
+    if(d<.2){diffuseColor.rgb=vec3(.9);em=vec3(1.1);}
+    float c1=distance(vec2(sf,y),vec2(.6,.655)),c2=distance(vec2(sf,y),vec2(.8,.69));if(min(c1,c2)<.047){diffuseColor.rgb=vec3(.55);}if(min(c1,c2)<.034){diffuseColor.rgb=vec3(1.);em=vec3(1.3,1.28,1.2);}
+    if(sf>1.0&&d>.2){diffuseColor.rgb=vec3(.9,.3,.03);}}
+   if(vL.z>1.98){if(ax<.3&&y>.565&&y<.625){diffuseColor.rgb=vec3(.015);if(y>.588&&y<.602)diffuseColor.rgb=vec3(.7);}
+    float bw=.6-.28*(y-.2);if(ax<bw&&y>.2&&y<.5){diffuseColor.rgb=vec3(.012);if(fract(y*22.)<.16)diffuseColor.rgb=vec3(.16);}}
+   if(sf>.72&&sf<1.0&&y>.27&&y<.27+.75*(sf-.72)){diffuseColor.rgb=vec3(.015);if(distance(vec2(sf,y),vec2(.93,.35))<.035){diffuseColor.rgb=vec3(1.);em=vec3(.9,.85,.7);}}}
+  if(vL.z<-1.35){float lo=.78+.05*(sr-.4),hi=.93+.05*(sr-.4);
+   if(sr>.4&&sr<1.18&&y>lo&&y<hi){diffuseColor.rgb=vec3(.5,.012,.01);em=vec3(.16,.0,.0);if(y<lo+.045){em=vec3(1.4,.06,.03);}if(sr<.56&&y>lo+.055){diffuseColor.rgb=vec3(.85);em=vec3(0.);}}
+   if(vL.z<-1.85&&ax<.4&&y>.86&&y<.89)diffuseColor.rgb=vec3(.35);
+   if(vL.z<-1.8&&ax<.62&&y>.2&&y<.44)diffuseColor.rgb=vec3(.015);}}`;
+const badanMat=(o,cat)=>{const m=new T.MeshPhysicalMaterial({color:cat,roughness:.32,metalness:o.logam??.45,clearcoat:1,clearcoatRoughness:.08,side:T.DoubleSide});
  const R=(o.rodaR+.055).toFixed(3),[a,b]=o.rodaZ,X=(o.tapak-.34).toFixed(3),j=o.jalur!=null;
  m.customProgramCacheKey=()=>o.nama;m.onBeforeCompile=s=>{s.uniforms.jw={value:new T.Color(o.jalur||0)};s.vertexShader='varying vec3 vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=position;');
   s.fragmentShader='varying vec3 vL;uniform vec3 jw;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   if(abs(vL.x)>${X}&&vL.y<${(o.rodaR*2+.12).toFixed(3)}&&(distance(vL.zy,vec2(${a.toFixed(3)},${o.rodaR.toFixed(3)}))<${R}||distance(vL.zy,vec2(${b.toFixed(3)},${o.rodaR.toFixed(3)}))<${R}))discard;
   ${j?'float ax=abs(vL.x);if(vL.y>.6&&ax>.07&&ax<.24)diffuseColor.rgb=jw;if(ax>.5&&vL.y>.3&&vL.y<.36)diffuseColor.rgb=jw;':''}
-  if(!gl_FrontFacing)diffuseColor.rgb=vec3(.004);`)};return m};
+  vec3 em=vec3(0.);${o.sedan?MUKA_BEZZA(o):''}
+  if(!gl_FrontFacing)diffuseColor.rgb=vec3(.004);`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=em;')};return m};
 export function roda(R,L,emas){const g=new T.Group(),pr=[[R*.68,-L/2],[R*.93,-L/2],[R,-L*.36],[R,L*.36],[R*.93,L/2],[R*.68,L/2]].map(q=>new T.Vector2(...q));
  const t=new T.Mesh(new T.LatheGeometry(pr,36),K.getah);t.rotation.z=Math.PI/2;g.add(t);
  const rm=emas?std(0xd79a35,.28,.85):std(0xb9bdc2,.4,.7),rim=new T.Mesh(new T.TorusGeometry(R*.69,R*.055,10,36),rm);for(const x of[-1,1]){const q=rim.clone();q.rotation.y=Math.PI/2;q.position.x=x*L*.46;g.add(q)}
@@ -55,22 +71,24 @@ export function kereta(o){const g=new T.Group(),bd=new T.Group();g.add(bd);const
   const lz=S?2.02:1.56,ly=S?.63:.66,lx=S?.55:.47,h=new T.Group();h.position.set(sx*lx,ly,lz);h.rotation.set(S?-.28:-.1,sx*(S?.42:.18),sx*(S?-.1:0));
   if(S){h.add(box(.42,.13,.1,K.hitam));for(const x of[-.08,.08])h.add(cyl(.045,.045,.05,K.led,x*1.2,.02,.04,'z'));h.add(box(.4,.018,.03,K.led,0,-.05,.045),box(.018,.09,.03,K.led,sx*.195,-.005,.045))}
   else h.add(box(.3,.2,.06,K.krom),box(.26,.16,.05,std(0xe9f0f2,.1,.2,{emissive:0xfff2cc,emissiveIntensity:.6}),0,0,.012),box(.07,.18,.05,std(0xf08a1c,.3),sx*.18,0,-.01));
-  bd.add(h);
-  const tz=o.pjg[0];bd.add(box(S?.4:.15,S?.13:.3,.06,K.hitam,sx*(S?.5:.52),S?.78:.68,tz+.02,0,sx*-.2),box(S?.36:.12,S?.035:.12,.05,K.merah,sx*(S?.5:.52),S?.8:.74,tz-.005,0,sx*-.2));
-  if(S)bd.add(box(.03,.09,.05,K.merah,sx*.34,.77,tz-.003),cyl(.055,.055,.03,K.led,sx*.6,.32,2.06,'z'))}
- if(S){bd.add(box(.72,.12,.08,K.hitam,0,.55,2.12,-.2),box(1.12,.17,.1,K.hitam,0,.28,2.125));for(const y of[.51,.55,.59])bd.add(box(.7,.014,.03,K.krom,0,y,2.165));for(let i=0;i<9;i++)bd.add(box(.012,.16,.02,K.krom,-.48+i*.12,.28,2.18));
+  if(!S)bd.add(h);
+  const tz=o.pjg[0];if(!S)bd.add(box(S?.4:.15,S?.13:.3,.06,K.hitam,sx*(S?.5:.52),S?.78:.68,tz+.02,0,sx*-.2),box(S?.36:.12,S?.035:.12,.05,K.merah,sx*(S?.5:.52),S?.8:.74,tz-.005,0,sx*-.2));
+  }
+ if(S){const ps=(t,w,h,W,fg,bg)=>new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({transparent:true,map:kanvas(W,Math.round(W*h/w),(c,q,r)=>{if(bg){c.fillStyle=bg;c.fillRect(0,0,q,r)}c.fillStyle=fg;c.font=`900 ${Math.round(r*.8)}px Mont`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,q/2,r*.55)})}));
+  const q=cr(.7),th=Math.atan2(c.zf[0]-c.zf[1],c.y[1]-c.y[0]),jb=ps('BEZZAZIQ',1.12,.15,1024,'#ffffff','#e2551c');jb.rotation.x=-th;jb.position.set(0,q.y+.022*Math.sin(th),q.f+.022*Math.cos(th));bd.add(jb);
+  const lb=ps('BEZZA',.3,.07,512,'#3a3d42');lb.rotation.y=Math.PI;lb.position.set(-.36,.965,o.pjg[0]-.012);bd.add(lb);
+  const em=new T.Mesh(new T.SphereGeometry(.05,18,12),K.krom);em.scale.set(1.25,.85,.25);em.position.set(0,.655,2.15);bd.add(em);
   const sp=new T.Mesh(new T.CylinderGeometry(1.0,1.0,.03,40,1,false,-Math.PI/2.7,Math.PI/1.35),K.hitam);sp.scale.set(.98,1,.62);sp.position.set(0,.1,1.78);bd.add(sp,box(1.6,.03,.5,K.hitam,0,.1,1.9));for(const x of[-.55,.55])bd.add(cyl(.01,.01,.22,K.krom,x,.2,2.24));
   bd.add(box(.14,.06,1.7,K.hitam,.86,.17,0),box(.14,.06,1.7,K.hitam,-.86,.17,0));
-  bd.add(box(.36,.07,.34,K.hitam,0,.93,1.15,.13));
-  for(const x of[-.5,.5])bd.add(box(.03,.42,.2,K.hitam,x,1.2,-1.86,-.2));bd.add(box(1.78,.035,.38,K.hitam,0,1.43,-1.95,-.13),box(.03,.22,.44,std(o.jalur,.4,.2),.89,1.42,-1.95),box(.03,.22,.44,std(o.jalur,.4,.2),-.89,1.42,-1.95));
-  bd.add(box(1.3,.16,.1,K.hitam,0,.32,-2.08));for(const x of[-.5,-.36,.36,.5])bd.add(cyl(.055,.055,.18,K.krom,x,.32,-2.13,'z'));
-  for(const z of o.rodaZ)for(const sx of[-1,1]){const f=new T.Mesh(new T.TorusGeometry(o.rodaR+.075,.05,12,36,Math.PI*1.08),cat2(o));f.rotation.y=Math.PI/2;f.rotation.x=0;f.scale.set(1,1,2.6);f.position.set(sx*.86,o.rodaR,z);f.rotation.order='YXZ';f.rotation.z=-.04*Math.PI;bd.add(f);for(let i=0;i<7;i++){const a=Math.PI*(i+.5)/7;const r=new T.Mesh(new T.SphereGeometry(.014,8,6),K.krom);r.position.set(sx*.945,o.rodaR+Math.sin(a)*(o.rodaR+.115),z+Math.cos(a)*(o.rodaR+.115));bd.add(r)}}
+  for(const x of[-.5,.5])bd.add(box(.03,.36,.18,K.hitam,x,1.24,-1.78,-.2));bd.add(box(1.7,.035,.36,K.hitam,0,1.43,-1.87,-.13),box(.03,.2,.42,std(o.aksen,.4,.2),.85,1.42,-1.87),box(.03,.2,.42,std(o.aksen,.4,.2),-.85,1.42,-1.87));
+  for(const x of[-.5,-.36,.36,.5])bd.add(cyl(.055,.055,.18,K.krom,x,.3,-2.02,'z'));
+  for(const z of o.rodaZ)for(const sx of[-1,1]){const f=new T.Mesh(new T.TorusGeometry(o.rodaR+.075,.05,12,36,Math.PI*1.08),cat2(o));f.rotation.y=Math.PI/2;f.rotation.x=0;f.scale.set(1,1,2.0);f.position.set(sx*.84,o.rodaR,z);f.rotation.order='YXZ';f.rotation.z=-.04*Math.PI;bd.add(f);for(let i=0;i<7;i++){const a=Math.PI*(i+.5)/7;const r=new T.Mesh(new T.SphereGeometry(.014,8,6),K.krom);r.position.set(sx*.92,o.rodaR+Math.sin(a)*(o.rodaR+.115),z+Math.cos(a)*(o.rodaR+.115));bd.add(r)}}
  }else{bd.add(box(.62,.09,.05,K.hitam,0,.67,1.62),box(1.28,.15,.1,std(0x2a2b2d,.8),0,.42,1.62),box(1.3,.15,.1,std(0x2a2b2d,.8),0,.42,-1.6),box(.6,.02,.02,K.krom,0,.67,1.655),cyl(.02,.02,.14,K.krom,.35,.26,-1.62,'z'));const an=cyl(.006,.006,.6,K.hitam,.4,1.68,.2);an.rotation.x=-.35;bd.add(an)}
- const pm=plat(o.nama),pf=new T.Mesh(new T.PlaneGeometry(.52,.13),pm);pf.position.set(0,S?.415:.44,S?2.185:1.68);const pb=pf.clone();pb.position.set(0,S?.64:.6,o.pjg[0]-.03);pb.rotation.y=Math.PI;bd.add(pf,pb);
+ const pm=plat(o.nama),pf=new T.Mesh(new T.PlaneGeometry(.52,.13),pm);pf.position.set(0,S?.43:.44,S?2.185:1.68);const pb=pf.clone();pb.position.set(0,S?.7:.6,o.pjg[0]-.03);pb.rotation.y=Math.PI;bd.add(pf,pb);
  const rd=[];for(const z of o.rodaZ)for(const sx of[-1,1]){const r=roda(o.rodaR,S?.26:.17,S);r.position.set(sx*(o.tapak-(S?.12:.1)),o.rodaR,z);g.add(r);rd.push(r)}
  g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
  g.userData={bd,rd,R:o.rodaR,gerak(z){rd.forEach(r=>r.rotation.x=z/o.rodaR)}};return g}
-const cat2=o=>o._c2||(o._c2=new T.MeshPhysicalMaterial({color:o.warna,roughness:.32,metalness:.45,clearcoat:1,clearcoatRoughness:.08}));
+const cat2=o=>o._c2||(o._c2=new T.MeshPhysicalMaterial({color:o.warna,roughness:.32,metalness:o.logam??.45,clearcoat:1,clearcoatRoughness:.08}));
 
 // barisan kereta (instanced)
 export function barisan(list){const g=new T.Group(),o={...KANCIL,pjg:[-2,2],y0:[[-2,.36],[2,.3]],y1:[[-2,.88],[-1.8,.98],[.8,.96],[1.7,.82],[2,.66]],w:[[-2,.74],[-1.6,.84],[1.6,.84],[2,.7]]},M=20;

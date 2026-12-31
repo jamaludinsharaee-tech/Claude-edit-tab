@@ -16,6 +16,6 @@ window.mula=async({w,h,font})=>{const f=new FontFace('Mont',`url(data:font/woff2
   y.globalCompositeOperation='source-over';y.filter='brightness(.52) contrast(3.4)';y.drawImage(c,0,0,b.width,b.height);x.globalCompositeOperation='lighter';x.globalAlpha=.24;x.filter=`blur(${14*k}px)`;x.drawImage(b,0,0,w,h);x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';
   if(q.tajuk){x.globalAlpha=q.tajukA;tulis(q.tajuk,360,84,"#fff",1000);x.globalAlpha=1}
   if(q.teks)tulis(q.teks,1420,58,q.warna||'#fff',900);
-  if(q.tanda&&o.meter==null){x.font=`900 ${30*k}px Mont`;x.textAlign='center';x.fillStyle='rgba(255,255,255,.75)';x.shadowColor='#000';x.shadowBlur=6*k;x.fillText(q.tanda,w/2,1610*k);x.shadowBlur=0}
+  if(q.tanda&&o.meter==null){x.font=`900 ${30*k}px Mont`;x.textAlign='center';x.fillStyle='rgba(255,255,255,.75)';x.lineJoin='round';x.lineWidth=5*k;x.strokeStyle='rgba(15,18,22,.6)';x.strokeText(q.tanda,w/2,1610*k);x.fillText(q.tanda,w/2,1610*k)}
   if(q.gelap){x.fillStyle=`rgba(0,0,0,${q.gelap})`;x.fillRect(0,0,w,h)}
   return c.toDataURL('image/jpeg',.95).slice(23)};return Object.keys(a.Y)};
