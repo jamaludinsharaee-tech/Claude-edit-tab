@@ -3,7 +3,7 @@
 import json,os,subprocess,sys,wave,glob,shutil
 import numpy as np
 E=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.join(E,'..','enjin'))
-from suara import load,active,trim,split_dialog
+from suara import load,active,trim,split_dialog,rapat
 if len(sys.argv)<2:sys.exit(__doc__)
 R=os.path.abspath(sys.argv[1]);P=lambda *a:os.path.join(R,*a);AUDIO='--audio' in sys.argv
 LB=int(sys.argv[sys.argv.index('--lebar')+1]) if '--lebar' in sys.argv else 1080
@@ -17,6 +17,7 @@ if all(each):V=[trim(load(f)) for f in each]
 elif any(each):sys.exit('Suara tak lengkap: perlu 01 hingga %02d'%n)
 elif one:V=split_dialog(load(one),B)
 if V:
+    if cfg.get('jedaMaks'):V=[rapat(v,cfg['jedaMaks']) for v in V]
     rms=[np.sqrt((v[np.repeat(active(v),480)[:len(v)].nonzero()[0]]**2).mean()) for v in V];md=np.median(rms)
     V=[v*float(np.clip((md/q)**.7,.5,2)) for v,q in zip(V,rms)]
     for v in V:v[-2400:]*=np.linspace(1,0,2400);v[:240]*=np.linspace(0,1,240)
@@ -38,6 +39,7 @@ def bukaan(v,q,d): # mulut 0-2 pada saat q dalam baris
     z=abs(np.sin(np.pi*q*4.3))*(.75+.25*np.sin(q*9+v));return int(z>.3)+int(z>.72)
 if V:puncak=[np.percentile([np.sqrt((x[i:i+1600]**2).mean()) for i in range(0,max(1,len(x)-1600),800)],90) for x in V]
 WR={'Pemandu':'#ffd23c','Kawan':'#7fe3f0','Orang ramai':'#ffd23c'}
+if V:print('Baris:',[round(len(v)/SR,2) for v in V])
 jobs=[];si=0
 for f in range(T):
     t=(f+.5)/FPS
@@ -52,7 +54,7 @@ for f in range(T):
 L=int(T/FPS*SR);rg=np.random.default_rng(4);fx=np.zeros(L+SR*4);mus=np.zeros(L+SR*4)
 hz=lambda m:440*2**((m-69)/12)
 def put(buf,at,x,amp=1.):
-    a=int(at*SR);x=x[:max(0,len(buf)-a)];buf[a:a+len(x)]+=x*amp
+    a=max(0,int(at*SR));x=x[:max(0,len(buf)-a)];buf[a:a+len(x)]+=x*amp
 tt=lambda d:np.arange(int(d*SR))/SR
 env=lambda q,d,a=.02,r=.08:np.minimum(1,q/a)*np.clip((d-q)/r,0,1)
 def lp(x,f):  # penapis FFT licin

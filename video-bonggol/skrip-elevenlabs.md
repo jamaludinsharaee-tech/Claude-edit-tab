@@ -15,7 +15,7 @@ Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, 
 
 [whispers] Pelan-pelan... pelan-pelan... [long pause]
 
-[in pain] Aduh! Bumper baru cat! [long pause]
+[in pain] Aduh! Bumper baru repair! [long pause]
 
 [laughing] Bro, ini kereta lumba ke penyapu jalan? [long pause]
 
@@ -45,7 +45,7 @@ Salin semua, jana sekali, hantar sebagai satu MP3. Jangan buang `[long pause]`, 
 | 01 | Narator | Jet dia potong! F1 dia tinggal! Tak ada siapa boleh kejar Bezzaziq! | Lebuh raya |
 | 02 | Narator | Kecuali... benda ni. | Bonggol muncul |
 | 03 | Pemandu | Pelan-pelan... pelan-pelan... | Cuba lepas |
-| 04 | Pemandu | Aduh! Bumper baru cat! | Api dan percikan |
+| 04 | Pemandu | Aduh! Bumper baru repair! | Api dan percikan |
 | 05 | Kawan | Bro, ini kereta lumba ke penyapu jalan? | Kawan gelak |
 | 06 | Kawan | Boleh... boleh... sikit lagi... eh, tak boleh! | Kawan bagi isyarat |
 | 07 | Narator | Makcik lepas. Budak basikal lepas. Siput pun lepas! | Semua lepas |
