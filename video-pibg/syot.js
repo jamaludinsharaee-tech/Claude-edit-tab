@@ -56,7 +56,7 @@ export async function bina(ren,font){
  // masa sejak perkataan ke-w disebut dalam syot ini (dikira oleh bina3d)
  const sejak=(q,w)=>{const a=q.mula&&q.mula[w];return a==null?-1:q.t-a};
  const Y={
-  senarai:(t,u,m,q)=>{hidup(org,t);org[0].userData.angkat(2.2,.2);org[1].userData.angkat(.2,2.3);const a=sejak(q,8);cop.visible=a>=0;const e=cl(a/.16);cop.position.set(.25,mix(2.5,2.15,e),mix(1.6,.14,e));cop.scale.setScalar(mix(2.2,1.15,e));cop.rotation.z=.2;lihat([mix(-.9,.25,ez(u)),mix(1.75,2.1,u),mix(7.4,5.7,ez(u))],[0,1.95,0],46);return{goncang:a>.14&&a<.4?.03:0}},
+  senarai:(t,u,m,q)=>{hidup(org,t);org[0].userData.angkat(2.2,.2);org[1].userData.angkat(.2,2.3);const a=sejak(q,8);cop.visible=a>=0;const e=cl(a/.16);cop.position.set(.25,mix(2.5,2.15,e),mix(1.6,.14,e));cop.scale.setScalar(mix(2.2,1.15,e));cop.rotation.z=.2;lihat([mix(-.9,.25,ez(u)),mix(1.75,2.1,u),mix(7.4,6.3,ez(u))],[0,2.05,0],46);return{goncang:a>.14&&a<.4?.03:0}},
   hos:(t,u,m)=>{hidup(hm,t);lihat([mix(-.5,-.1,u),1.55,mix(5.6,4.9,ez(u))],[.15,1.5,-1],46);pakaiHos('pandu',m,-.72,.75,t,1.05);return{}},
   sukarela:(t,u,m,q)=>{hidup(so,t);const a=sejak(q,4);pus.rotation.y=a<0?Math.sin(t*2)*.05:Math.PI*lon(a/.6);if(a>.2)lompat(so.slice(2),t,.1);lihat([mix(1.3,-.6,ez(u)),1.9,mix(6.9,6.1,u)],[0,1.95,0],46);return{}},
   lega:(t,u)=>{hidup(lg,t);lg[0].userData.angkat(.2,1.1);lg[1].userData.angkat(1.1,.2);lihat([mix(.9,-.5,ez(u)),1.7,mix(5.2,4.3,ez(u))],[0,1.45,0],46);return{}},

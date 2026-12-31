@@ -50,6 +50,8 @@ def potong(w): # kumpulan sari kata pendek
     for z in w:
         if o[-1] and (len(' '.join(o[-1]+[z]))>23 or o[-1][-1][-1] in '.?!'):o.append([])
         o[-1].append(z)
+    for i in range(1,len(o)): # elak baris tinggal satu perkataan
+        if len(o[i])==1 and len(o[i-1])>2 and o[i-1][-1][-1] not in '.?!':o[i].insert(0,o[i-1].pop())
     return o
 WR={'Pemandu':'#ffd23c','Kawan':'#7fe3f0','Orang ramai':'#ffd23c'}
 if V:print('Baris:',[round(len(v)/SR,2) for v in V])
