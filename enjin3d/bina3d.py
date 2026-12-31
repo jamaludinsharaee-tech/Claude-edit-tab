@@ -10,12 +10,18 @@ LB=int(sys.argv[sys.argv.index('--lebar')+1]) if '--lebar' in sys.argv else 1080
 FPS=30;SR=48000;os.makedirs(P('.cache'),exist_ok=True);os.makedirs(P('output'),exist_ok=True)
 cfg=json.load(open(P('config.json'),encoding='utf-8'));G=cfg['baris'];B=[b for b in G if b.get('teks')];n=len(B)
 # ---------- suara ----------
+def sebut(s): # panjang ikut sebutan: RM200 -> dua ratus ringgit, PIBG -> pi ai bi ji
+    import re
+    s=s.replace('RM200','dua ratus ringgit');return re.sub(r'\b[A-Z]{2,}\b',lambda m:' '.join('p'+c for c in m[0]),s)
 def find(k):
     f=[q for q in glob.glob(P('suara',k+'.*')) if q.lower().endswith(('.mp3','.wav','.m4a'))];return f[0] if f else None
 each=[find(f'{i+1:02d}') for i in range(n)];one=find('penuh');V=None
 if all(each):V=[trim(load(f)) for f in each]
 elif any(each):sys.exit('Suara tak lengkap: perlu 01 hingga %02d'%n)
-elif one:V=split_dialog(load(one),B)
+elif one:
+    x0=load(one);Bs=([{**b,'teks':sebut(b['teks'])} for b in B] if cfg.get('gaya')=='info' else B);V=[];p=0;q0=0
+    for k,s in [*sorted((int(k)-1,s) for k,s in cfg.get('pisah',{}).items()),(n,len(x0)/SR)]: # pisah: {"9": 47.3} = baris 9 bermula selepas saat 47.3
+        seg=x0[q0:int(s*SR)];V+=split_dialog(seg,Bs[p:k]) if k-p>1 else [trim(seg)];p=k;q0=int(s*SR)
 if V:
     if cfg.get('jedaMaks'):V=[rapat(v,cfg['jedaMaks']) for v in V]
     rms=[np.sqrt((v[np.repeat(active(v),480)[:len(v)].nonzero()[0]]**2).mean()) for v in V];md=np.median(rms)
@@ -40,8 +46,21 @@ def bukaan(v,q,d): # mulut 0-2 pada saat q dalam baris
     if q<.2 or q>d-.5:return 0
     z=abs(np.sin(np.pi*q*4.3))*(.75+.25*np.sin(q*9+v));return int(z>.3)+int(z>.72)
 if V:puncak=[np.percentile([np.sqrt((x[i:i+1600]**2).mean()) for i in range(0,max(1,len(x)-1600),800)],90) for x in V]
+_fr={}
+def frasa(b,v): # [(perkataan pertama, terakhir+1, mula, tamat)] mengikut jeda sebenar dalam suara
+    if v in _fr:return _fr[v]
+    w=b['teks'].split();c=[0]+[i+1 for i,z in enumerate(w) if z[-1] in '.,?!' and i<len(w)-1]+[len(w)];x=V[v]
+    try:m=split_dialog(x,[{'teks':sebut(' '.join(w[a:z]))} for a,z in zip(c,c[1:])],True) if len(c)>2 else [0,len(x)]
+    except SystemExit:c=[0,len(w)];m=[0,len(x)]
+    _fr[v]=[(a,z,s/SR,e/SR) for a,z,s,e in zip(c,c[1:],m,m[1:])];return _fr[v]
 def kata(b,v,q,d): # indeks perkataan yang sedang disebut
-    w=b['teks'].split();g=np.cumsum([len(z)+2+(0 if V else 5*(z[-1] in '.?!')+3*(z[-1]==',')) for z in w])
+    if V:
+        w=b['teks'].split();a0=active(V[v]);y=q-.1
+        for a,z,s,e in frasa(b,v):
+            if y<e or z==len(w):
+                c=np.cumsum(a0[int(s*100):max(int(s*100)+1,int(e*100))]);g=np.cumsum([len(sebut(k))+1.5 for k in w[a:z]])
+                return min(z-1,a+int(np.searchsorted(g/g[-1],c[int(np.clip((y-s)*100,0,len(c)-1))]/max(1,c[-1]))))
+    w=b['teks'].split();g=np.cumsum([len(sebut(z))+2+(0 if V else 5*(z[-1] in '.?!')+3*(z[-1]==',')) for z in w])
     if V:a=active(V[v]);c=np.cumsum(a);u=c[int(np.clip((q-.05)*100,0,len(c)-1))]/c[-1]
     else:u=np.clip((q-.1)/(d-.5),0,1)
     return min(len(w)-1,int(np.searchsorted(g/g[-1],u)))

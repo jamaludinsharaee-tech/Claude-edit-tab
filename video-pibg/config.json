@@ -1,8 +1,9 @@
 {
   "gaya": "info",
   "watermark": "_JRStudio_",
-  "muzik": { "paras": -8 },
+  "muzik": { "paras": -14 },
   "jedaMaks": 0.45,
+  "pisah": { "9": 47.33 },
   "baris": [
     { "siapa": "Narator", "teks": "Sekolah paksa bayar PIBG, siap senaraikan nama yang belum bayar?", "pil": [["PIBG PAKSA BAYAR?", "merah"], ["SIAP SENARAI NAMA?", "gelap"]], "bunyi": [[8, "dentum"]], "syot": [["senarai", 1]] },
     { "siapa": "Narator", "teks": "Relaks. Ibu ayah ada hak. Jom faham dalam satu minit.", "pil": [["IBU AYAH ADA HAK", "teal"], ["FAHAM DALAM 1 MINIT", "gelap"]], "syot": [["hos", 1]] },

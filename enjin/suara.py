@@ -20,7 +20,7 @@ def split(x,n):
     g=sorted(sorted(g,reverse=True)[:n-1],key=lambda q:q[1])
     if len(g)<n-1 or min(q[0] for q in g)<12: sys.exit('Tak jumpa %d jeda jelas dalam suara. Guna fail berasingan suara/01.mp3 ... %02d.mp3'%(n-1,n))
     c=[0]+[(s+e)//2*480 for _,s,e in g]+[len(x)];return [trim(x[c[i]:c[i+1]]) for i in range(n)]
-def split_dialog(x,B):
+def split_dialog(x,B,masa=False):
     """Dialog ada jeda di tengah ayat, jadi pilih jeda ikut anggaran panjang setiap baris, bukan jeda terpanjang."""
     x=trim(x);a=active(x);g=[];s=None
     for i,v in enumerate(a):
@@ -42,7 +42,9 @@ def split_dialog(x,B):
                 if q<best[i,j]:best[i,j]=q;prev[i,j]=k
     j=K+1;c=[len(x)]
     for i in range(n,0,-1):j=prev[i,j];c.append(0 if i==1 else sum(P0[j])//2*480)
-    c=c[::-1];return [trim(x[c[i]:c[i+1]]) for i in range(n)]
+    c=c[::-1]
+    if masa:return c
+    return [trim(x[c[i]:c[i+1]]) for i in range(n)]
 def rapat(x,had):
     """Pendekkan senyap di tengah baris kepada paling lama `had` saat, dengan sambungan lembut."""
     a=active(x);h=int(had*100);o=[];p=0;s=0
